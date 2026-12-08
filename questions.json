@@ -1,0 +1,85 @@
+{
+  "settings": {
+    "title": "MMDP Space Quiz",
+    "subtitle": "Management-Methoden in der digitalen Produktion",
+    "secondsPerQuestion": 20,
+    "maxPoints": 1000,
+    "minPoints": 500,
+    "revealAnswerInMainRound": false
+  },
+  "questions": [
+    {
+      "type": "mc",
+      "question": "PLATZHALTER: Wofür steht die Kennzahl OEE?",
+      "answers": [
+        "Overall Equipment Effectiveness",
+        "Operational Efficiency Estimate",
+        "Output per Employee and Energy",
+        "Optimized Engineering Environment"
+      ],
+      "correct": 0,
+      "explanation": "OEE = Verfügbarkeit × Leistung × Qualität."
+    },
+    {
+      "type": "tf",
+      "question": "PLATZHALTER: Kanban ist ein Pull-Prinzip zur Steuerung des Materialflusses.",
+      "correct": true,
+      "explanation": "Kanban steuert die Produktion nach tatsächlichem Verbrauch (Pull)."
+    },
+    {
+      "type": "mc",
+      "question": "PLATZHALTER: Welche Phasenfolge gehört zum DMAIC-Zyklus aus Six Sigma?",
+      "answers": [
+        "Define – Measure – Analyze – Improve – Control",
+        "Design – Make – Assemble – Inspect – Check",
+        "Do – Monitor – Adjust – Implement – Close",
+        "Define – Model – Automate – Integrate – Control"
+      ],
+      "correct": 0
+    },
+    {
+      "type": "tf",
+      "question": "PLATZHALTER: Ein digitaler Zwilling ist nur ein 3D-CAD-Modell ohne Datenverbindung zum realen Objekt.",
+      "correct": false,
+      "explanation": "Ein digitaler Zwilling ist mit Daten aus dem realen System verbunden."
+    },
+    {
+      "type": "mc",
+      "question": "PLATZHALTER: Welche der folgenden Verschwendungsarten gehört NICHT zu den klassischen 7 Muda?",
+      "answers": [
+        "Überproduktion",
+        "Wartezeit",
+        "Digitalisierung",
+        "Bestände"
+      ],
+      "correct": 2
+    },
+    {
+      "type": "mc",
+      "question": "PLATZHALTER: Wofür steht das erste „S“ in der 5S-Methode (japanisch Seiri)?",
+      "answers": [
+        "Sauberkeit",
+        "Sortieren",
+        "Standardisieren",
+        "Selbstdisziplin"
+      ],
+      "correct": 1
+    },
+    {
+      "type": "tf",
+      "question": "PLATZHALTER: Der PDCA-Zyklus steht für Plan – Do – Check – Act.",
+      "correct": true
+    },
+    {
+      "type": "mc",
+      "question": "PLATZHALTER: Welche Ebene der Automatisierungspyramide liegt direkt über der Steuerungsebene (SPS)?",
+      "answers": [
+        "Feldebene",
+        "Prozessleitebene (SCADA)",
+        "Unternehmensebene (ERP)",
+        "Sensorebene"
+      ],
+      "correct": 1
+    }
+  ]
+}

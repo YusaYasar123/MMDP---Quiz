@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f2e">
+  <title>MMDP Space Quiz</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/play.css">
+</head>
+<body class="player">
+  <canvas id="stars"></canvas>
+  <div class="nebula"></div>
+
+  <main class="layer app">
+    <!-- Status-Leiste -->
+    <div id="hud" class="hud hidden">
+      <span class="hud-name" id="hudName"></span>
+      <span class="hud-place" id="hudPlace">Platz –</span>
+      <span class="hud-score"><span id="hudScore">0</span> Pkt.</span>
+    </div>
+
+    <!-- 1: Name -->
+    <section id="v-join" class="view hidden">
+      <div class="logo"><div id="logoRocket" class="logo-rocket"></div>
+        <h1>MMDP<br><span>Space Quiz</span></h1>
+      </div>
+      <form id="joinForm" class="panel card">
+        <label for="nameInput">Wie heißt deine Crew?</label>
+        <input id="nameInput" maxlength="20" autocomplete="off" placeholder="Name oder Gruppenname" required>
+        <button class="btn">Weiter zur Rakete ➜</button>
+      </form>
+    </section>
+
+    <!-- 2: Rakete bauen -->
+    <section id="v-build" class="view hidden">
+      <h2 class="build-title">🔧 Rakete bauen</h2>
+      <div class="build-preview"><div id="preview"></div><div class="preview-pad"></div></div>
+      <div class="panel card build-opts">
+        <div class="opt"><span>Form</span><div id="optShape" class="chips"></div></div>
+        <div class="opt"><span>Rumpf</span><div id="optBody" class="chips"></div></div>
+        <div class="opt"><span>Akzent</span><div id="optAccent" class="chips"></div></div>
+        <div class="opt"><span>Muster</span><div id="optPattern" class="chips"></div></div>
+        <div class="opt"><span>Pilot</span><div id="optPilot" class="chips"></div></div>
+      </div>
+      <div class="build-actions">
+        <button class="btn ghost" id="randomBtn" type="button">🎲 Zufall</button>
+        <button class="btn" id="boardBtn" type="button">An Bord gehen 🚀</button>
+      </div>
+    </section>
+
+    <!-- 3: Warten -->
+    <section id="v-wait" class="view hidden">
+      <h2>Du bist an Bord! ✅</h2>
+      <div class="wait-scene">
+        <div id="waitRocket" class="wait-rocket bob"></div>
+        <div class="wait-earth"></div>
+      </div>
+      <p class="big" id="waitName"></p>
+      <p class="muted">Schau auf den Beamer. Mission Control startet gleich den Countdown …</p>
+      <div class="dots"><i></i><i></i><i></i></div>
+      <button class="btn ghost small" id="editBtn">✏️ Rakete ändern</button>
+    </section>
+
+    <!-- 4: Countdown -->
+    <section id="v-countdown" class="view hidden">
+      <div id="cdNum" class="countdown-num"></div>
+      <div class="cd-scene"><div id="cdRocket" class="cd-rocket"></div><div class="wait-earth"></div></div>
+    </section>
+
+    <!-- 5: Frage -->
+    <section id="v-question" class="view hidden">
+      <div class="q-top">
+        <span class="tag" id="qLabel">Frage 1 / 8</span>
+        <span class="q-secs orb" id="qSecs">20</span>
+      </div>
+      <div class="timer"><div id="timerBar" class="timer-bar"></div></div>
+      <div class="panel q-text" id="qText"></div>
+      <div id="answers" class="answers"></div>
+      <p id="qWait" class="muted center hidden">Antwort gefunkt … 📡</p>
+    </section>
+
+    <!-- 6: Ergebnis-Animation -->
+    <section id="v-feedback" class="view hidden">
+      <div class="scene" id="scene">
+        <div class="sc-planet a" id="plA"></div>
+        <div class="sc-planet b" id="plB"></div>
+        <div class="sc-rocket" id="scRocket"></div>
+      </div>
+      <div class="fb-box">
+        <h2 id="fbTitle"></h2>
+        <p id="fbSub" class="muted"></p>
+        <div id="fbPoints" class="fb-points orb"></div>
+        <div id="fbReveal" class="panel reveal hidden"></div>
+      </div>
+    </section>
+
+    <!-- 7: Reparatur-Runde -->
+    <section id="v-repeat" class="view hidden">
+      <div class="repeat-icon">🔧</div>
+      <h2>Reparatur-Runde</h2>
+      <p class="big"><span id="repeatCount"></span> Frage(n) brauchen noch eine Reparatur.</p>
+      <p class="muted">Beantworte sie richtig, um deine Reise fortzusetzen. Hier gibt es <b>keine Punkte</b> mehr, aber jede Reparatur bringt dich zum nächsten Planeten.</p>
+    </section>
+
+    <!-- 8: Fertig -->
+    <section id="v-finished" class="view hidden">
+      <div class="fin-scene"><div id="finRocket" class="fin-rocket"></div><div id="finPlanet"></div></div>
+      <h2>Mission erfüllt! 🏁</h2>
+      <p class="big">Du hast alle Planeten kolonisiert.</p>
+      <div class="panel card stats">
+        <div><span class="orb" id="finScore">0</span><small>Punkte</small></div>
+        <div><span class="orb" id="finPlace">–</span><small>Platz</small></div>
+        <div><span class="orb" id="finFirst">0</span><small>direkt richtig</small></div>
+      </div>
+      <p class="muted">Warte auf die anderen Crews … Das Podium erscheint auf dem Beamer.</p>
+    </section>
+
+    <!-- 9: Podium -->
+    <section id="v-podium" class="view hidden">
+      <div id="podIcon" class="pod-icon"></div>
+      <h2 id="podTitle"></h2>
+      <div id="podRocket" class="pod-rocket"></div>
+      <p class="big" id="podSub"></p>
+      <p class="muted">Schau auf den Beamer für die Siegerehrung!</p>
+    </section>
+
+    <!-- Entfernt -->
+    <section id="v-kicked" class="view hidden">
+      <h2>Verbindung beendet</h2>
+      <p class="muted" id="kickedMsg">Du wurdest aus dem Spiel entfernt.</p>
+      <button class="btn" onclick="localStorage.removeItem('mmdpPlayer');location.reload()">Neu beitreten</button>
+    </section>
+  </main>
+
+  <div id="conn" class="conn hidden">📡 Funkverbindung wird wiederhergestellt …</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>

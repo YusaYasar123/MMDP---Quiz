@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MMDP Space Quiz – Mission Control</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/host.css">
+</head>
+<body class="host">
+  <canvas id="stars"></canvas>
+  <div class="nebula"></div>
+
+  <!-- Deko: Erde, Mond, Saturn, Satellit -->
+  <div id="decor" class="decor">
+    <div class="decor-earth"></div>
+    <div class="decor-moon-orbit"><div class="decor-moon"></div></div>
+    <div class="decor-saturn"></div>
+    <div class="decor-sat">🛰️</div>
+    <div class="decor-comet"></div>
+  </div>
+
+  <!-- PIN -->
+  <section id="v-pin" class="view layer hidden">
+    <div class="panel pin-box">
+      <h2>Mission Control</h2>
+      <p>Bitte Host-PIN eingeben</p>
+      <form id="pinForm"><input id="pinInput" type="password" autocomplete="off"><button class="btn">OK</button></form>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="v-lobby" class="view layer hidden">
+    <header class="lobby-head">
+      <div class="brand">
+        <div class="brand-rocket"></div>
+        <div>
+          <h1 id="title">MMDP Space Quiz</h1>
+          <p id="subtitle" class="subtitle"></p>
+        </div>
+      </div>
+      <div class="head-tools">
+        <span class="tag" id="missionInfo"></span>
+        <button class="btn ghost small" id="fsBtn" title="Vollbild">⛶ Vollbild</button>
+      </div>
+    </header>
+
+    <div class="lobby-grid">
+      <div class="panel join-card">
+        <div class="join-step">📱 Handy-Kamera auf den Code richten</div>
+        <div class="qr-wrap"><img id="qr" alt="QR-Code zum Mitspielen"></div>
+        <div class="join-url" id="joinUrl"></div>
+      </div>
+
+      <div class="panel briefing">
+        <h2>🛰️ Missions-Briefing</h2>
+        <ol>
+          <li><b>QR-Code scannen</b> und Crew-Namen eingeben.</li>
+          <li><b>Rakete bauen:</b> Farben, Muster, Form und Pilot wählen.</li>
+          <li><b>Gemeinsamer Start:</b> Alle heben gleichzeitig von der Erde ab.</li>
+          <li><b>Richtig</b> = Flug zum nächsten Planeten. <b>Je schneller, desto mehr Punkte</b> (bis <span id="maxPts">1000</span>).</li>
+          <li><b>Falsch oder zu langsam</b> = Triebwerksschaden, 0 Punkte.</li>
+          <li><b>Reparatur-Runde:</b> Falsche Fragen kommen am Ende so lange wieder, bis sie sitzen. Dort gibt es keine Punkte mehr.</li>
+        </ol>
+        <div class="route" id="route"></div>
+      </div>
+
+      <div class="panel crew">
+        <div class="crew-head">
+          <h2>👩‍🚀 Crew an Bord: <span id="crewCount">0</span></h2>
+          <button class="btn" id="startBtn" disabled>🚀 Start</button>
+        </div>
+        <div id="crewList" class="crew-list"></div>
+        <p class="crew-empty" id="crewEmpty">Warte auf die ersten Astronaut:innen …</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section id="v-countdown" class="view layer hidden">
+    <div class="launchpad">
+      <div id="cdNum" class="countdown-num"></div>
+      <div id="padRockets" class="pad-rockets"></div>
+      <div class="pad-earth"></div>
+    </div>
+  </section>
+
+  <!-- SPIEL -->
+  <section id="v-game" class="view layer hidden">
+    <header class="game-head">
+      <div class="brand small"><h1>🚀 Mission läuft</h1></div>
+      <div class="game-stats">
+        <span class="tag">⏱️ <span id="elapsed">0:00</span></span>
+        <span class="tag">🏁 <span id="finishedCount">0</span> / <span id="playerCount">0</span> am Ziel</span>
+        <span class="tag">🔧 <span id="repairCount">0</span> in Reparatur</span>
+      </div>
+      <button class="btn danger small" id="endBtn">Spiel beenden</button>
+    </header>
+    <div class="game-grid">
+      <div class="panel track-wrap">
+        <div id="track" class="track"></div>
+      </div>
+      <aside class="panel ranking">
+        <h2>🏆 Live-Ranking</h2>
+        <div id="rankList" class="rank-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PODIUM -->
+  <section id="v-podium" class="view layer hidden">
+    <h1 class="podium-title">🏆 Mission abgeschlossen!</h1>
+    <div class="podium-grid">
+      <div class="podium" id="podium"></div>
+      <div class="panel full-rank">
+        <h2>Gesamtwertung</h2>
+        <div id="fullRank" class="full-rank-list"></div>
+        <button class="btn" id="resetBtn">🔄 Neues Spiel</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="conn" class="conn hidden">Verbindung wird hergestellt …</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>
