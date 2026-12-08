@@ -6,14 +6,14 @@ Der Beamer zeigt Mission Control (QR-Code, Crew, Sternenkarte, Live-Ranking, Pod
 ## So läuft ein Spiel ab
 
 1. **Beamer:** Die Hauptadresse öffnen (z.B. `https://mmdp-quiz.onrender.com`). Das ist der Host-Bildschirm.
-2. **Handys:** QR-Code scannen → Name eingeben → Rakete bauen → „An Bord gehen“.
+2. **Handys/Tablets/Laptops:** QR-Code scannen → Name eingeben → Rakete bauen und Crew-Mitglied wählen (Bauingenieurin, Schweißtechniker, Cobot …) → „An Bord gehen“. Während gewartet wird, läuft auf dem Beamer die Raketenfabrik-Animation.
 3. **Start:** Auf dem Beamer „🚀 Start“ drücken. Countdown, alle heben gleichzeitig ab.
 4. Jede Crew spielt in ihrem eigenen Tempo. Richtig = Flug zum nächsten Planeten, schneller = mehr Punkte (1000 bis 500). Falsch oder Zeit abgelaufen = 0 Punkte.
 5. **Reparatur-Runde:** Falsche Fragen kommen am Ende wieder, bis sie richtig sind (ohne Punkte). Wer in der Reparatur-Runde wieder falsch liegt, bekommt die richtige Antwort angezeigt.
 6. Sind alle fertig, erscheint das **Podium** automatisch. Mit „Spiel beenden“ geht es jederzeit direkt zum Podium.
 7. „🔄 Neues Spiel“ setzt alles zurück. Die Crews bleiben in der Lobby.
 
-Tipps: Fährt jemand mit der Maus über eine Rakete in der Lobby, erscheint ein ✕ zum Entfernen. Lädt ein Handy neu oder verliert kurz das Netz, geht es automatisch an derselben Stelle weiter.
+Tipps: Wer nicht mehr mitspielen will, tippt auf ⏻ oben rechts bzw. „Spiel verlassen“. Am PC kann man mit den Tasten 1–4 (bzw. W/F) antworten. Der Beamer-Bildschirm funktioniert auch auf iPad und im Hochformat (dann scrollbar). Fährt jemand mit der Maus über eine Rakete in der Lobby, erscheint ein ✕ zum Entfernen. Lädt ein Handy neu oder verliert kurz das Netz, geht es automatisch an derselben Stelle weiter.
 
 ## Fragen ändern
 

@@ -42,37 +42,54 @@
       </div>
       <div class="head-tools">
         <span class="tag" id="missionInfo"></span>
-        <button class="btn ghost small" id="fsBtn" title="Vollbild">⛶ Vollbild</button>
+        <button class="btn ghost small" id="fsBtn" title="Vollbild">⛶</button>
+        <div class="start-wrap">
+          <button class="btn start-btn" id="startBtn" type="button" disabled>🚀 Start</button>
+          <span class="start-hint" id="startHint">Warte auf die erste Crew …</span>
+        </div>
       </div>
     </header>
 
     <div class="lobby-grid">
       <div class="panel join-card">
-        <div class="join-step">📱 Handy-Kamera auf den Code richten</div>
+        <div class="join-step">📱 Scannen &amp; mitfliegen</div>
         <div class="qr-wrap"><img id="qr" alt="QR-Code zum Mitspielen"></div>
         <div class="join-url" id="joinUrl"></div>
       </div>
 
-      <div class="panel briefing">
-        <h2>🛰️ Missions-Briefing</h2>
-        <ol>
-          <li><b>QR-Code scannen</b> und Crew-Namen eingeben.</li>
-          <li><b>Rakete bauen:</b> Farben, Muster, Form und Pilot wählen.</li>
-          <li><b>Gemeinsamer Start:</b> Alle heben gleichzeitig von der Erde ab.</li>
-          <li><b>Richtig</b> = Flug zum nächsten Planeten. <b>Je schneller, desto mehr Punkte</b> (bis <span id="maxPts">1000</span>).</li>
-          <li><b>Falsch oder zu langsam</b> = Triebwerksschaden, 0 Punkte.</li>
-          <li><b>Reparatur-Runde:</b> Falsche Fragen kommen am Ende so lange wieder, bis sie sitzen. Dort gibt es keine Punkte mehr.</li>
-        </ol>
-        <div class="route" id="route"></div>
+      <div class="panel factory-card">
+        <div class="fac-top">
+          <h2>🏭 Raketenfabrik · Linie 01</h2>
+          <span class="tag">Produziert: <b id="facCount">0</b></span>
+        </div>
+        <div class="factory" id="factory">
+          <div class="fac-wall"><div class="fac-window"></div><div class="fac-window"></div><div class="fac-window"></div></div>
+          <div class="fac-lights"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fac-belt"><div class="fac-boxes"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="fac-bay" id="facBay">
+            <div class="fac-post l"></div><div class="fac-post r"></div>
+            <div class="fac-bar" id="facBar"></div>
+            <div class="fac-rocket" id="facRocket">
+              <div class="flayer bp" id="facBp"></div>
+              <div class="flayer raw" id="facRaw"></div>
+              <div class="flayer paint" id="facPaint"></div>
+            </div>
+            <div class="fac-stamp" id="facStamp">QS ✓</div>
+            <div class="fac-arm left" id="armL"></div>
+            <div class="fac-arm right" id="armR"></div>
+          </div>
+          <div class="fac-pad"></div>
+          <div class="fac-screen"><span class="fac-step" id="facStep">Bereit</span><span class="fac-for" id="facFor"></span></div>
+          <div class="fac-fx" id="facFx"></div>
+        </div>
       </div>
 
       <div class="panel crew">
         <div class="crew-head">
-          <h2>👩‍🚀 Crew an Bord: <span id="crewCount">0</span></h2>
-          <button class="btn" id="startBtn" disabled>🚀 Start</button>
+          <h2>👷 Crew an Bord: <span id="crewCount">0</span></h2>
         </div>
         <div id="crewList" class="crew-list"></div>
-        <p class="crew-empty" id="crewEmpty">Warte auf die ersten Astronaut:innen …</p>
+        <p class="crew-empty" id="crewEmpty">Warte auf die ersten Ingenieur:innen …</p>
       </div>
     </div>
   </section>
@@ -110,18 +127,23 @@
 
   <!-- PODIUM -->
   <section id="v-podium" class="view layer hidden">
-    <h1 class="podium-title">🏆 Mission abgeschlossen!</h1>
+    <canvas id="fireworks" class="fireworks"></canvas>
+    <div class="spot l"></div><div class="spot r"></div>
+    <h1 class="podium-title" id="podTitle">Siegerehrung</h1>
+    <div class="drum" id="drum"></div>
     <div class="podium-grid">
       <div class="podium" id="podium"></div>
-      <div class="panel full-rank">
+      <div class="panel full-rank" id="fullRankPanel">
         <h2>Gesamtwertung</h2>
         <div id="fullRank" class="full-rank-list"></div>
-        <button class="btn" id="resetBtn">🔄 Neues Spiel</button>
+        <button class="btn" id="resetBtn" type="button">🔄 Neues Spiel</button>
       </div>
     </div>
+    <div class="flashbang" id="flashbang"></div>
   </section>
 
   <div id="conn" class="conn hidden">Verbindung wird hergestellt …</div>
+  <div id="toast" class="toast hidden"></div>
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/js/shared.js"></script>

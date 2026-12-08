@@ -81,7 +81,7 @@ const GRACE_MS = 1200;
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const PATTERNS = ['plain', 'stripes', 'dots', 'checker', 'zigzag', 'stars', 'rings'];
 const SHAPES = ['classic', 'shuttle', 'retro'];
-const PILOTS = ['👩‍🚀', '👨‍🚀', '🧑‍🚀', '🐱', '🐶', '🦊', '🐸', '🐼', '🤖', '👽', '🦄', '🐧'];
+const PILOTS = ['hardhat', 'welder', 'goggles', 'cap', 'scientist', 'headset', 'vr', 'robot'];
 
 function cleanAvatar(a = {}) {
   return {
@@ -89,7 +89,8 @@ function cleanAvatar(a = {}) {
     accent: COLOR_RE.test(a.accent) ? a.accent : '#f5f5f5',
     pattern: PATTERNS.includes(a.pattern) ? a.pattern : 'plain',
     shape: SHAPES.includes(a.shape) ? a.shape : 'classic',
-    pilot: PILOTS.includes(a.pilot) ? a.pilot : '👩‍🚀',
+    pilot: PILOTS.includes(a.pilot) ? a.pilot : 'hardhat',
+    skin: [0, 1, 2, 3].includes(a.skin) ? a.skin : 0,
   };
 }
 

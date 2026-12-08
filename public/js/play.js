@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const { esc, starfield, rocketSVG, planet, planetHTML } = window.Space;
+  const { esc, starfield, rocketSVG, planet, planetHTML, engineerSVG, SKINS } = window.Space;
   const $ = (id) => document.getElementById(id);
   const sky = starfield($('stars'), { density: 0.8 });
   const socket = io({ transports: ['websocket', 'polling'] });
@@ -9,7 +9,7 @@
   const COLORS = ['#e94560', '#ff8a00', '#ffd23f', '#3ef0a0', '#00c2a8', '#2bb3ff', '#3d5afe', '#8e44ff', '#ff4fa3', '#f5f5f5', '#9aa3b5', '#2d3436', '#8d6e63', '#000000'];
   const PATTERNS = [['plain', 'Ohne'], ['stripes', 'Streifen'], ['dots', 'Punkte'], ['checker', 'Karo'], ['zigzag', 'Zickzack'], ['stars', 'Sterne'], ['rings', 'Ringe']];
   const SHAPES = ['classic', 'shuttle', 'retro'];
-  const PILOTS = ['👩‍🚀', '👨‍🚀', '🧑‍🚀', '🐱', '🐶', '🦊', '🐸', '🐼', '🤖', '👽', '🦄', '🐧'];
+  const PILOTS = window.Space.PILOTS;
   const SHAPE_ICONS = ['▲', '◆', '●', '■'];
 
   let me = null;               // Spielerzustand vom Server
@@ -29,7 +29,7 @@
     const body = pick(COLORS.slice(0, 9));
     let accent = pick(['#f5f5f5', '#ffd23f', '#2d3436', '#2bb3ff', '#ff4fa3']);
     if (accent === body) accent = '#f5f5f5';
-    return { body, accent, pattern: pick(PATTERNS)[0], shape: pick(SHAPES), pilot: pick(PILOTS) };
+    return { body, accent, pattern: pick(PATTERNS)[0], shape: pick(SHAPES), pilot: pick(PILOTS)[0], skin: Math.floor(Math.random() * 4) };
   }
 
   // ------------------------------------------------------------ Ansichten
@@ -80,6 +80,7 @@
   socket.on('place', ({ place: p, of, score }) => { setPlace(p, of); if (me) { me.score = score; setHud(); } });
   socket.on('kicked', (info) => {
     joined = false; localStorage.removeItem(LS);
+    $('kickedTitle').textContent = 'Verbindung beendet';
     $('kickedMsg').textContent = info && info.reason === 'other-device' ? 'Du spielst jetzt auf einem anderen Gerät/Tab weiter.' : 'Du wurdest von Mission Control aus dem Spiel entfernt.';
     show('kicked');
   });
@@ -101,19 +102,21 @@
       const row = $(id); row.innerHTML = '';
       items.forEach((it) => {
         const val = Array.isArray(it) ? it[0] : it;
+        const isNum = typeof val === 'number';
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'chip' + (key === 'pattern' ? ' pat' : '');
         b.innerHTML = render(it); b.dataset.val = val;
         if (Array.isArray(it)) b.title = it[1];
-        b.onclick = () => { avatar[key] = val; updateBuilder(); };
+        b.onclick = () => { avatar[key] = isNum ? Number(val) : val; updateBuilder(); };
         row.appendChild(b);
       });
     };
-    chipRow('optShape', SHAPES, (s) => rocketSVG(Object.assign({}, avatar, { shape: s, pilot: '' })), 'shape');
+    chipRow('optShape', SHAPES, (s) => rocketSVG(Object.assign({}, avatar, { shape: s })), 'shape');
     chipRow('optBody', COLORS, (c) => `<span style="display:block;width:100%;height:100%;border-radius:50%;background:${c}"></span>`, 'body');
     chipRow('optAccent', COLORS, (c) => `<span style="display:block;width:100%;height:100%;border-radius:50%;background:${c}"></span>`, 'accent');
     chipRow('optPattern', PATTERNS, ([p]) => patternSwatch(p), 'pattern');
-    chipRow('optPilot', PILOTS, (p) => p, 'pilot');
+    chipRow('optPilot', PILOTS, ([p]) => engineerSVG(p, avatar.skin), 'pilot');
+    chipRow('optSkin', SKINS.map((c, i) => [i, c]), ([, c]) => `<span style="display:block;width:100%;height:100%;border-radius:50%;background:${c}"></span>`, 'skin');
     updateBuilder();
   }
 
@@ -121,10 +124,13 @@
 
   function updateBuilder() {
     $('preview').innerHTML = rocketSVG(avatar, 'thrust');
+    $('pilotBig').innerHTML = engineerSVG(avatar.pilot, avatar.skin);
     const mark = (id, val) => [...$(id).children].forEach((c) => c.classList.toggle('sel', c.dataset.val === val));
-    mark('optShape', avatar.shape); mark('optBody', avatar.body); mark('optAccent', avatar.accent); mark('optPattern', avatar.pattern); mark('optPilot', avatar.pilot);
+    mark('optShape', avatar.shape); mark('optBody', avatar.body); mark('optAccent', avatar.accent); mark('optPattern', avatar.pattern); mark('optPilot', avatar.pilot); mark('optSkin', String(avatar.skin));
+    const pn = PILOTS.find((x) => x[0] === avatar.pilot); $('pilotName').textContent = pn ? 'Pilot: ' + pn[1] : '';
+    [...$('optPilot').children].forEach((c) => { c.innerHTML = engineerSVG(c.dataset.val, avatar.skin); });
     // Formen- und Muster-Vorschau in aktuellen Farben
-    [...$('optShape').children].forEach((c) => { c.innerHTML = rocketSVG(Object.assign({}, avatar, { shape: c.dataset.val, pilot: '' })); });
+    [...$('optShape').children].forEach((c) => { c.innerHTML = rocketSVG(Object.assign({}, avatar, { shape: c.dataset.val })); });
     [...$('optPattern').children].forEach((c) => { c.innerHTML = patternSwatch(c.dataset.val); });
   }
 
@@ -152,6 +158,30 @@
     $('waitName').textContent = me.name;
     show('wait');
   }
+
+  // ------------------------------------------------------------ Verlassen
+  function askLeave() { $('leaveDlg').classList.remove('hidden'); }
+  ['hudLeave', 'waitLeave', 'finLeave'].forEach((id) => { $(id).onclick = askLeave; });
+  $('leaveNo').onclick = () => $('leaveDlg').classList.add('hidden');
+  $('leaveYes').onclick = () => {
+    $('leaveDlg').classList.add('hidden');
+    socket.emit('player:leave');
+    clearLater(); clearInterval(qTick);
+    joined = false; me = null; place = null; currentQ = null;
+    localStorage.removeItem(LS);
+    $('kickedTitle').textContent = 'Du hast das Spiel verlassen 👋';
+    $('kickedMsg').textContent = 'Danke fürs Mitfliegen! Du kannst jederzeit wieder einsteigen.';
+    show('kicked');
+  };
+
+  // Tastatur (PC): 1-4 bzw. W/F
+  document.addEventListener('keydown', (e) => {
+    if ($('v-question').classList.contains('hidden') || !currentQ) return;
+    let i = ['1', '2', '3', '4'].indexOf(e.key);
+    if (currentQ.type === 'tf') { if (e.key.toLowerCase() === 'w') i = 0; if (e.key.toLowerCase() === 'f') i = 1; }
+    const b = document.querySelector(`.ans[data-i="${i}"]`);
+    if (b) b.click();
+  });
 
   // ------------------------------------------------------------ Countdown
   socket.on('game:countdown', ({ ms, launchMs }) => {
@@ -193,6 +223,7 @@
 
   // ------------------------------------------------------------ Fragen
   socket.on('question', (q) => {
+    if (!joined) return;
     clearLater();
     currentQ = q;
     if (me) me.progress = q.progress;
@@ -245,6 +276,7 @@
 
   // ------------------------------------------------------------ Ergebnis & Animationen
   socket.on('answer:result', (r) => {
+    if (!joined) return;
     clearInterval(qTick); clearLater();
     const bar = $('timerBar'); bar.style.transition = 'none';
     if (me) { me.score = r.score; me.progress = r.progress; setHud(); }

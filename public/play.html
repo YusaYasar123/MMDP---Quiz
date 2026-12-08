@@ -19,6 +19,7 @@
       <span class="hud-name" id="hudName"></span>
       <span class="hud-place" id="hudPlace">Platz –</span>
       <span class="hud-score"><span id="hudScore">0</span> Pkt.</span>
+      <button class="hud-leave" id="hudLeave" title="Spiel verlassen" aria-label="Spiel verlassen">⏻</button>
     </div>
 
     <!-- 1: Name -->
@@ -36,13 +37,15 @@
     <!-- 2: Rakete bauen -->
     <section id="v-build" class="view hidden">
       <h2 class="build-title">🔧 Rakete bauen</h2>
-      <div class="build-preview"><div id="preview"></div><div class="preview-pad"></div></div>
+      <div class="build-preview"><div id="pilotBig" class="pilot-big"></div><div id="preview"></div><div class="preview-pad"></div></div>
       <div class="panel card build-opts">
         <div class="opt"><span>Form</span><div id="optShape" class="chips"></div></div>
         <div class="opt"><span>Rumpf</span><div id="optBody" class="chips"></div></div>
         <div class="opt"><span>Akzent</span><div id="optAccent" class="chips"></div></div>
         <div class="opt"><span>Muster</span><div id="optPattern" class="chips"></div></div>
-        <div class="opt"><span>Pilot</span><div id="optPilot" class="chips"></div></div>
+        <div class="opt"><span>Crew</span><div id="optPilot" class="chips pilots"></div></div>
+        <div class="opt"><span>Hautton</span><div id="optSkin" class="chips"></div></div>
+        <div class="pilot-name" id="pilotName"></div>
       </div>
       <div class="build-actions">
         <button class="btn ghost" id="randomBtn" type="button">🎲 Zufall</button>
@@ -60,7 +63,10 @@
       <p class="big" id="waitName"></p>
       <p class="muted">Schau auf den Beamer. Mission Control startet gleich den Countdown …</p>
       <div class="dots"><i></i><i></i><i></i></div>
-      <button class="btn ghost small" id="editBtn">✏️ Rakete ändern</button>
+      <div class="wait-actions">
+        <button class="btn ghost small" id="editBtn">✏️ Rakete ändern</button>
+        <button class="btn ghost small leave-btn" id="waitLeave">🚪 Spiel verlassen</button>
+      </div>
     </section>
 
     <!-- 4: Countdown -->
@@ -115,6 +121,7 @@
         <div><span class="orb" id="finFirst">0</span><small>direkt richtig</small></div>
       </div>
       <p class="muted">Warte auf die anderen Crews … Das Podium erscheint auf dem Beamer.</p>
+      <button class="btn ghost small leave-btn" id="finLeave">🚪 Spiel verlassen</button>
     </section>
 
     <!-- 9: Podium -->
@@ -126,9 +133,21 @@
       <p class="muted">Schau auf den Beamer für die Siegerehrung!</p>
     </section>
 
+    <!-- Verlassen bestätigen -->
+    <div id="leaveDlg" class="leave-dlg hidden">
+      <div class="panel card">
+        <h2>Spiel verlassen?</h2>
+        <p class="muted">Deine Rakete und deine Punkte werden aus dem Spiel entfernt.</p>
+        <div class="build-actions">
+          <button class="btn ghost" id="leaveNo" type="button">Weiterspielen</button>
+          <button class="btn danger" id="leaveYes" type="button">Verlassen</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Entfernt -->
     <section id="v-kicked" class="view hidden">
-      <h2>Verbindung beendet</h2>
+      <h2 id="kickedTitle">Verbindung beendet</h2>
       <p class="muted" id="kickedMsg">Du wurdest aus dem Spiel entfernt.</p>
       <button class="btn" onclick="localStorage.removeItem('mmdpPlayer');location.reload()">Neu beitreten</button>
     </section>
