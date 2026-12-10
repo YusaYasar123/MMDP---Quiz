@@ -10,76 +10,99 @@
   "questions": [
     {
       "type": "mc",
-      "question": "PLATZHALTER: Wofür steht die Kennzahl OEE?",
+      "question": "Was ist mit „das Produkt denkt“ in Industrie 4.0 gemeint?",
       "answers": [
-        "Overall Equipment Effectiveness",
-        "Operational Efficiency Estimate",
-        "Output per Employee and Energy",
-        "Optimized Engineering Environment"
+        "Das Produkt wird von einer KI entworfen, z. B. mithilfe generativer Konstruktionssoftware.",
+        "Das Produkt trägt seine Informationen selbst, z. B. per RFID, und steuert so seinen Weg durch die Fertigung.",
+        "Ein zentraler Leitrechner steuert alle Maschinen, sodass das Produkt automatisch gefertigt wird.",
+        "Die Produktdaten liegen zentral im ERP, von wo sie an die Maschinen verteilt werden."
+      ],
+      "correct": 1,
+      "seconds": 25
+    },
+    {
+      "type": "mc",
+      "question": "Was ist eine CNC-Maschine?",
+      "answers": [
+        "Eine Maschine, die über ein zentrales Netzwerk alle Fabrikprozesse steuert.",
+        "Eine Messmaschine, die Bauteile rechnerunterstützt auf Qualität prüft.",
+        "Eine Software, mit der Bauteile am Computer konstruiert werden.",
+        "Eine Werkzeugmaschine, die von einem Computer gesteuert wird."
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "type": "mc",
+      "question": "Wer plant, wo, wann und auf welcher Maschine ein Arbeitsgang stattfindet?",
+      "answers": [
+        "Arbeitsvorbereiter",
+        "Logistiker",
+        "Instandhaltung",
+        "Q-Prüfer"
       ],
       "correct": 0,
-      "explanation": "OEE = Verfügbarkeit × Leistung × Qualität."
-    },
-    {
-      "type": "tf",
-      "question": "PLATZHALTER: Kanban ist ein Pull-Prinzip zur Steuerung des Materialflusses.",
-      "correct": true,
-      "explanation": "Kanban steuert die Produktion nach tatsächlichem Verbrauch (Pull)."
+      "seconds": 20
     },
     {
       "type": "mc",
-      "question": "PLATZHALTER: Welche Phasenfolge gehört zum DMAIC-Zyklus aus Six Sigma?",
+      "question": "Warum ist bei einer Fabrikhalle die Dicke der Betonplatte wichtig?",
       "answers": [
-        "Define – Measure – Analyze – Improve – Control",
-        "Design – Make – Assemble – Inspect – Check",
-        "Do – Monitor – Adjust – Implement – Close",
-        "Define – Model – Automate – Integrate – Control"
+        "Damit die Halle gut isoliert ist, z. B. gegen Kälte von unten.",
+        "Damit Hallenkräne verankert werden können, ohne dass Stützen nötig sind.",
+        "Weil davon die Deckenhöhe abhängt, die für große Maschinen nötig ist.",
+        "Weil ein nicht stabiler Boden die Bearbeitung, z. B. das Drehen, beeinflussen kann."
       ],
-      "correct": 0
-    },
-    {
-      "type": "tf",
-      "question": "PLATZHALTER: Ein digitaler Zwilling ist nur ein 3D-CAD-Modell ohne Datenverbindung zum realen Objekt.",
-      "correct": false,
-      "explanation": "Ein digitaler Zwilling ist mit Daten aus dem realen System verbunden."
+      "correct": 3,
+      "seconds": 30
     },
     {
       "type": "mc",
-      "question": "PLATZHALTER: Welche der folgenden Verschwendungsarten gehört NICHT zu den klassischen 7 Muda?",
+      "question": "Was ist das Besondere an einem digitalen Zwilling?",
       "answers": [
-        "Überproduktion",
-        "Wartezeit",
-        "Digitalisierung",
-        "Bestände"
+        "Er verknüpft das reale Objekt über Sensoren mit seiner virtuellen Darstellung, sodass zu jedem Zeitpunkt aktuelle Daten vorliegen.",
+        "Er ist ein einmalig erstelltes CAD-Modell, das nur in der Konstruktion genutzt wird.",
+        "Er ist eine baugleiche Ersatzmaschine, die bei einem Ausfall einspringt.",
+        "Er ist eine Sicherungskopie, z. B. der ERP-Datenbank, die bei Datenverlust hilft."
       ],
-      "correct": 2
+      "correct": 0,
+      "seconds": 30
     },
     {
       "type": "mc",
-      "question": "PLATZHALTER: Wofür steht das erste „S“ in der 5S-Methode (japanisch Seiri)?",
+      "question": "Warum strebt Lean bewusst niedrige Bestände an, über geringere Kosten hinaus?",
       "answers": [
-        "Sauberkeit",
-        "Sortieren",
-        "Standardisieren",
-        "Selbstdisziplin"
+        "Damit die Maschinen voll ausgelastet werden, auch bei schwankender Nachfrage.",
+        "Damit größere Lose gefertigt werden können, was die Rüstzeiten senkt.",
+        "Damit Probleme im Prozess sichtbar werden, statt von Lagerbeständen verdeckt zu werden.",
+        "Damit Lieferanten seltener liefern müssen, z. B. nur einmal im Monat."
       ],
-      "correct": 1
-    },
-    {
-      "type": "tf",
-      "question": "PLATZHALTER: Der PDCA-Zyklus steht für Plan – Do – Check – Act.",
-      "correct": true
+      "correct": 2,
+      "seconds": 30
     },
     {
       "type": "mc",
-      "question": "PLATZHALTER: Welche Ebene der Automatisierungspyramide liegt direkt über der Steuerungsebene (SPS)?",
+      "question": "Aus welchem Bereich stammen ERP-Systeme ursprünglich?",
       "answers": [
-        "Feldebene",
-        "Prozessleitebene (SCADA)",
-        "Unternehmensebene (ERP)",
-        "Sensorebene"
+        "Automobilindustrie",
+        "Militär",
+        "Luft- und Raumfahrt",
+        "Chemische Industrie"
       ],
-      "correct": 1
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "type": "mc",
+      "question": "In welcher Reihenfolge sind die digitalen Technologien laut Abb. 2.1 in die Produktion vorgedrungen?",
+      "answers": [
+        "Lean/Fraktale Fabrik → NC/CNC, CAD/CAM → CIM → Digitale Fabrik",
+        "CIM → NC/CNC, CAD/CAM → Digitale Fabrik → Lean/Fraktale Fabrik",
+        "NC/CNC, CAD/CAM/CAP/CAQ → CIM → Lean/Fraktale Fabrik → Digitale Fabrik",
+        "NC/CNC, CAD/CAM → Lean/Fraktale Fabrik → Digitale Fabrik → CIM"
+      ],
+      "correct": 2,
+      "seconds": 40
     }
   ]
 }
