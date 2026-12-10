@@ -56,7 +56,7 @@
     const st = state.settings;
     $('title').textContent = st.title || 'MMDP Space Quiz';
     $('subtitle').textContent = st.subtitle || '';
-    $('missionInfo').textContent = `🪐 ${st.total} Fragen · ⏱️ ${st.secondsPerQuestion} s pro Frage`;
+    $('missionInfo').textContent = `🪐 ${st.total} Fragen`;
     $('qr').src = '/qr.svg?d=' + encodeURIComponent(playURL);
     $('joinUrl').textContent = playURL.replace(/^https?:\/\//, '');
     document.querySelector('.brand-rocket').innerHTML = rocketSVG({ body: '#ff4fa3', accent: '#ffffff', pattern: 'stars', shape: 'retro', pilot: 'hardhat', skin: 1 }, 'thrust bob');
